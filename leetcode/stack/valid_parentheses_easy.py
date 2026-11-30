@@ -38,6 +38,29 @@ s consists of parentheses only '()[]{}'.
 
 def isValid(s: str) -> bool:
     size = len(s)
+    if size % 2 != 0:
+        return False
+
+    stack = []
+    for element in s:
+        if len(stack) == 0:
+            stack.append(element)
+        else:
+            if stack[-1] == '(' and element == ')':
+                stack.pop(-1)
+                continue
+            elif stack[-1] == '[' and element == ']':
+                stack.pop(-1)
+                continue
+            elif stack[-1] == '{' and element == '}':
+                stack.pop(-1)
+                continue
+            else:
+                stack.append(element)
+    if len(stack) > 0:
+        return False
+    return True
+
 
 
 if __name__ == '__main__':
