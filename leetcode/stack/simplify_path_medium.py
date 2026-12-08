@@ -57,15 +57,25 @@ path is a valid absolute Unix path.
 
 
 def simplifyPath(path: str) -> str:
-    stack = []
-    for i in path:
-        last = stack[-1]
-        if i == '/':
-            pass
-        elif i == '.':
-            pass
+    length = len(path)
+    folder = ""
+    folders = []
+    index = 1
+
+    while index < length:
+        if path[index] == "/":
+            while index + 1 < length and path[index + 1] == "/":
+                index += 1
+            folders.append(folder)
+            folder = ""
         else:
-            pass
+            folder = f"{folder}{path[index]}"
+        index += 1
+
+    if folder != "":
+        folders.append(folder)
+
+    print(folders)
 
 
 if __name__ == '__main__':
