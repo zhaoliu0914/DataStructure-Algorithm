@@ -74,21 +74,20 @@ def simplifyPath(path: str) -> str:
 
     if folder != "":
         folders.append(folder)
-    print(folders)
+    #print(folders)
 
-    index = 0
-    while 0 <= index < len(folders):
-        if folders[index][0] == "." and len(folders[index]) == 2:
-            #print(f"index = {index}, folders[index] = {folders[index]}")
-            if len(folders) > 0:
-                folders.pop(index - 1)
-            if len(folders) > 0:
-                folders.pop(index - 1)
-            index = index - 1
+    stack = []
+    for part in folders:
+        if part == "" or part == ".":
+            continue
+
+        if part == "..":
+            if len(stack) > 0:
+                stack.pop()
         else:
-            index += 1
+            stack.append(part)
 
-    return "/" + "/".join(folders)
+    return "/" + "/".join(stack)
 
 
 if __name__ == '__main__':
